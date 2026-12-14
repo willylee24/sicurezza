@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+  }
+}
+
+@layer components {
+  .section-card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-200;
+  }
+  
+  .radio-btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg border-2 font-medium text-sm transition-all duration-150 cursor-pointer select-none;
+  }
+  
+  .radio-btn-yes {
+    @apply border-gray-200 text-gray-600 hover:border-green-400 hover:bg-green-50;
+  }
+  
+  .radio-btn-yes.active {
+    @apply border-green-500 bg-green-50 text-green-700 shadow-sm;
+  }
+  
+  .radio-btn-no {
+    @apply border-gray-200 text-gray-600 hover:border-red-400 hover:bg-red-50;
+  }
+  
+  .radio-btn-no.active {
+    @apply border-red-500 bg-red-50 text-red-700 shadow-sm;
+  }
+  
+  .radio-btn-partial {
+    @apply border-gray-200 text-gray-600 hover:border-amber-400 hover:bg-amber-50;
+  }
+  
+  .radio-btn-partial.active {
+    @apply border-amber-500 bg-amber-50 text-amber-700 shadow-sm;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded-full bg-gray-200 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply bg-blue-50 text-blue-700;
+  }
+
+  .nav-item-inactive {
+    @apply text-gray-500 hover:bg-gray-50 hover:text-gray-700;
+  }
+
+  .nav-item-complete {
+    @apply text-green-600;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    
+    .section-card {
+      break-inside: avoid;
+      box-shadow: none !important;
+      border: 1px solid #e5e7eb !important;
+    }
+    
+    body {
+      background: white !important;
+    }
+  }
+}
